@@ -18,11 +18,22 @@
   justify-content: space-between;
   align-items: center;
   height: 60px;
+
+  padding-left: clamp(12px, 3vw, 56px);
+  padding-right: clamp(12px, 3vw, 56px);
 }
 
 .logo {
-  font: 700 1.1rem var(--head);
+  display: inline-flex;
+  align-items: center;
+  gap: 0px;
+  font: 800 1.1rem var(--head);
   white-space: nowrap;
+
+  lucide-icon {
+    color: var(--orange);
+    display: flex;
+  }
 
   b {
     color: var(--orange);
@@ -34,7 +45,6 @@ ul {
   gap: 28px;
   list-style: none;
   padding: 0;
-  margin-right: 0;
 }
 
 li a {

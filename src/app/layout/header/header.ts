@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { filter, fromEvent, merge } from 'rxjs';
 import { RouterLink } from '@angular/router';
-import { LucideAngularModule, Menu, X } from 'lucide-angular';
+import { LucideAngularModule, Menu, X, Coffee } from 'lucide-angular';
 import { ScrollSpy } from '../../core/scroll-spy';
 
 @Component({
@@ -17,6 +17,7 @@ export class Header {
     { initialValue: 'inicio' }
   );
 
+  readonly Coffee = Coffee;
   readonly open = signal(false);
   readonly Menu = Menu;
   readonly X = X;
