@@ -1,1 +1,31 @@
-<p>hero works!</p>
+<header id="inicio" [style.--photo]="'url(img/hero.webp)'">
+  <div class="wrap">
+    <h1>Desenvolvedor <span>Java</span></h1>
+
+    <p class="tag">
+      Construindo soluções com código e propósito.
+    </p>
+
+    <p>
+      Sou desenvolvedor com foco no ecossistema Java e na construção de aplicações back-end.
+      Gosto de entender como as coisas funcionam por trás de uma aplicação e transformar ideias em funcionalidades reais.
+      Acredito que um bom software vai além de simplesmente funcionar: precisa ser bem estruturado, confiável e preparado para evoluir.
+      É essa visão que levo aos meus projetos, explorando tecnologias como Java, <span class="hl hl-spring">Spring Boot</span>,
+      <span class="hl hl-micro">microsserviços</span>, <span class="hl hl-docker">Docker</span> e desenvolvimento de <span class="hl hl-rest">APIs REST</span>.
+    </p>
+
+    <div class="row">
+      <a class="btn primary" routerLink="/" fragment="contato">
+        Contato
+      </a>
+
+      <a
+        class="btn"
+        [href]="profile.github"
+        target="_blank"
+        rel="noopener">
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
