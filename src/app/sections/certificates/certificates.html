@@ -1,0 +1,80 @@
+
+<section id="qualificacoes">
+  <div class="wrap">
+    <h2>Qualificações Profissionais:</h2>
+    <p class="lead">Cursos e formações que fazem parte da minha jornada como desenvolvedor Java.
+      Aqui você pode conhecer os conhecimentos que venho construindo, conferir meus certificados e acompanhar como cada aprendizado contribui para minha evolução profissional.
+    </p>
+
+    <div class="certs">
+      <div class="listbox" [class.can-up]="canUp()" [class.can-down]="canDown()">
+        <button type="button" class="more up" aria-label="Ver cursos anteriores" tabindex="-1" (click)="scrollList(-1)">
+          <lucide-icon [img]="ChevronUp" [size]="18" />
+        </button>
+
+        <ul #scroller class="list" aria-label="Cursos concluídos" (scroll)="update()">
+          @for (c of certs; track c.code; let i = $index) {
+            <li>
+              <button type="button" [class.on]="index() === i" [attr.aria-pressed]="index() === i" [style.--hl]="c.color" (click)="select(i)">
+                <b>{{ c.short }}</b>
+                <small>{{ c.platform }} · {{ c.hours }} · {{ c.date }}</small>
+              </button>
+            </li>
+          }
+        </ul>
+
+        <button type="button" class="more down" aria-label="Ver mais cursos" tabindex="-1" (click)="scrollList(1)">
+          <lucide-icon [img]="ChevronDown" [size]="18" />
+        </button>
+
+        <div class="track" aria-hidden="true">
+          <i [style.height.%]="thumbSize()" [style.top.%]="thumbTop()"></i>
+        </div>
+      </div>
+
+      <div class="panel" [style.--hl]="cert().color">
+        <div class="tabs" role="tablist" aria-label="Conteúdo do curso">
+          <button type="button" role="tab" id="tab-cert" aria-controls="pane-cert" [attr.aria-selected]="tab() === 'certificado'" [attr.tabindex]="tab() === 'certificado' ? 0 : -1" (click)="setTab('certificado')" (keydown)="onTabKey($event)">
+            Certificado
+          </button>
+
+          <button type="button" role="tab" id="tab-jorn" aria-controls="pane-jorn" [attr.aria-selected]="tab() === 'trajetoria'" [attr.tabindex]="tab() === 'trajetoria' ? 0 : -1" (click)="setTab('trajetoria')" (keydown)="onTabKey($event)">
+            Minha trajetória
+          </button>
+        </div>
+
+        @if (tab() === 'certificado') {
+          <div class="pane swap" role="tabpanel" id="pane-cert" aria-labelledby="tab-cert">
+            <a class="zoom" [href]="cert().image" target="_blank" rel="noopener" [attr.aria-label]="'Abrir o certificado ' + cert().short + ' em tamanho real'">
+              <img [src]="cert().image" [alt]="'Certificado de conclusão: ' + cert().title" loading="lazy" width="1600" height="1200">
+              <span aria-hidden="true">Ampliar ⤢</span>
+            </a>
+
+            <div class="meta">
+              <span>Instrutores: <b>{{ cert().instructors }}</b></span>
+              <a class="verify" [href]="'https://ude.my/' + cert().code" target="_blank" rel="noopener">
+                Verificar na Udemy ↗
+              </a>
+            </div>
+          </div>
+        } @else {
+          <div class="pane swap text" role="tabpanel" id="pane-jorn" aria-labelledby="tab-jorn">
+            <h3>{{ cert().title }}</h3>
+            <p class="intro">{{ cert().intro }}</p>
+
+            @for (p of cert().journey; track $index) {
+              <p [innerHTML]="p"></p>
+            }
+
+            <h4>O que aprendi</h4>
+            <ul class="tags">
+              @for (l of cert().learned; track l) {
+                <li>{{ l }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
