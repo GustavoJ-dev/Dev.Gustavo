@@ -25,6 +25,7 @@ export class Header {
   readonly links = [
     { id: 'inicio', label: 'Início' },
     { id: 'sobre', label: 'Sobre' },
+    { id: 'qualificacoes', label: 'Qualificações' },
     { id: 'projetos', label: 'Projetos' },
     { id: 'contato', label: 'Contato' },
   ];
