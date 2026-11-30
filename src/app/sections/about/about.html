@@ -1,1 +1,121 @@
-<p>about works!</p>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="about">
+
+      <!-- Informações profissionais -->
+      <div class="facts">
+        <div class="fact">
+          <h3>Perfil Profissional:</h3>
+          <p>
+            Desenvolvedor Java Júnior focado em back-end e APIs REST,
+            com interesse em aplicações bem estruturadas e escaláveis.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h3>Aprimoramento Técnico:</h3>
+          <p>
+            Estudando Spring Framework, microsserviços e DevOps,
+            com Docker, GitHub Actions, mensageria e IA.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h3>Metodologia de Trabalho:</h3>
+          <p>
+            Código organizado e de qualidade, versionamento com Git,
+            entregas incrementais e comunicação clara.
+          </p>
+        </div>
+
+        <div class="fact">
+          <h3>Postura Profissional:</h3>
+          <p>
+            Analítico, curioso e comprometido com prazos.
+            Valorizo o aprendizado contínuo, o trabalho em equipe e o feedback.
+          </p>
+        </div>
+      </div>
+
+      <!-- Imagem e legenda -->
+      <div
+        class="photo"
+        [class.tech]="current() !== null"
+        [style.--cur]="photo()"
+        role="img"
+        [attr.aria-label]="current()?.name ?? 'Ilustração em pixel art do desenvolvedor trabalhando'"
+      >
+        @if (current(); as tech) {
+          <div class="caption">
+            <b>{{ tech.name }}</b>
+            <span>{{ tech.desc }}</span>
+          </div>
+        }
+      </div>
+
+      <!-- Apresentação -->
+      <div class="text">
+        @if (current(); as tech) {
+          <h2 [style.color]="tech.color">
+            {{ tech.name }}
+          </h2>
+
+          @for (paragraph of tech.paragraphs; track $index) {
+            <p [innerHTML]="paragraph"></p>
+          }
+        } @else {
+          <h2 class="about-title">
+            <span>Muito além de escrever código:  </span>
+            <span>construir software que faça sentido.</span>
+          </h2>
+
+          <p>
+            Sou desenvolvedor Java Back-end, com foco na construção de
+            aplicações e APIs REST utilizando Java e Spring Boot. Gosto de
+            entender os problemas por trás de cada funcionalidade e
+            transformá-los em soluções bem estruturadas, eficientes e fáceis
+            de manter.
+          </p>
+
+          <p>
+            Minha atuação profissional também envolve o universo do design,
+            trabalhando com criação de logotipos e identidades visuais para
+            estampas, além de atendimento ao cliente e acompanhamento de
+            entregas com prazos definidos. Essa experiência fortalece
+            habilidades que levo para o desenvolvimento: atenção aos
+            detalhes, organização, comunicação e compromisso com resultados.
+          </p>
+
+          <p>
+            No desenvolvimento de software, trabalho com orientação a objetos,
+            arquitetura em camadas, persistência de dados e integração entre
+            sistemas.
+          </p>
+        }
+      </div>
+
+      <!-- Tecnologias -->
+      <div class="stackbox">
+        <small>
+          Explore as tecnologias que fazem parte dos meus estudos e projetos:
+        </small>
+
+        <div class="stack">
+          @for (tech of techs; track tech.name; let i = $index) {
+            <button
+              type="button"
+              [class.hot]="tech.hot"
+              [class.on]="active() === i"
+              [attr.aria-pressed]="active() === i"
+              (click)="toggle(i)"
+            >
+              {{ active() === i ? '← Sobre mim' : tech.name }}
+            </button>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
