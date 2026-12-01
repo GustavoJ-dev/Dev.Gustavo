@@ -1,21 +1,10 @@
-import { Injectable } from "@angular/core";
-import {
-
-  Observable,
-  auditTime,
-  distinctUntilChanged,
-  fromEvent,
-  map,
-  merge,
-  shareReplay,
-  startWith,
-} from 'rxjs';
+import { Injectable } from '@angular/core';
+import { Observable, auditTime, distinctUntilChanged, fromEvent, map, merge, shareReplay, startWith } from 'rxjs';
 
 /** Informa (via RxJS) qual seção está visível na tela. */
 @Injectable({ providedIn: 'root' })
 export class ScrollSpy {
-
-  private readonly ids = ['inicio', 'sobre', 'projetos', 'contato'];
+  private readonly ids = ['inicio', 'sobre', 'qualificacoes', 'projetos', 'contato'];
 
   readonly active$: Observable<string> = merge(
     fromEvent(window, 'scroll', { passive: true }),
@@ -31,15 +20,10 @@ export class ScrollSpy {
   current(): string {
     const y = window.scrollY + window.innerHeight * 0.35;
     let active = this.ids[0];
-
     for (const id of this.ids) {
       const el = document.getElementById(id);
-      if (el && el.offsetTop <= y) {
-        active = id;
-      }
+      if (el && el.offsetTop <= y) active = id;
     }
-
     return active;
   }
 }
-
