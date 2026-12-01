@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { filter, fromEvent, merge } from 'rxjs';
 import { RouterLink } from '@angular/router';
-import { LucideAngularModule, Menu, X, Coffee } from 'lucide-angular';
+import { LucideAngularModule, Menu, X } from 'lucide-angular';
 import { ScrollSpy } from '../../core/scroll-spy';
 
 @Component({
@@ -12,16 +12,10 @@ import { ScrollSpy } from '../../core/scroll-spy';
   styleUrl: './header.scss',
 })
 export class Header {
-  readonly active = toSignal(
-    inject(ScrollSpy).active$,
-    { initialValue: 'inicio' }
-  );
-
-  readonly Coffee = Coffee;
+  readonly active = toSignal(inject(ScrollSpy).active$, { initialValue: 'inicio' });
   readonly open = signal(false);
   readonly Menu = Menu;
   readonly X = X;
-
   readonly links = [
     { id: 'inicio', label: 'Início' },
     { id: 'sobre', label: 'Sobre' },
@@ -31,16 +25,11 @@ export class Header {
   ];
 
   constructor() {
+    // Fecha o menu com Esc, clique fora ou ao voltar para a tela larga.
     merge(
-      fromEvent<KeyboardEvent>(document, 'keydown').pipe(
-        filter((e) => e.key === 'Escape')
-      ),
-      fromEvent(document, 'click').pipe(
-        filter((e) => !(e.target as Element).closest('.nav'))
-      ),
-      fromEvent(window, 'resize').pipe(
-        filter(() => window.innerWidth > 720)
-      ),
+      fromEvent<KeyboardEvent>(document, 'keydown').pipe(filter((e) => e.key === 'Escape')),
+      fromEvent(document, 'click').pipe(filter((e) => !(e.target as Element).closest('.nav'))),
+      fromEvent(window, 'resize').pipe(filter(() => window.innerWidth > 720)),
     )
       .pipe(takeUntilDestroyed())
       .subscribe(() => this.open.set(false));

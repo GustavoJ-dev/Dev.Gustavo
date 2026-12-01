@@ -1,48 +1,16 @@
 <nav class="nav" aria-label="Principal">
   <div class="wrap bar">
-
-    <a
-      class="logo"
-      routerLink="/"
-      fragment="inicio"
-      (click)="open.set(false)">
-
-      <lucide-icon
-          [img]="Coffee"
-          [size]="21"
-          [strokeWidth]="2"
-        />
-
-      Gustavo<b>.</b>Jesus<b>.</b>Dev
-    </a>
-
-    <button
-      class="menu-btn"
-      type="button"
-      aria-controls="menu"
-      aria-label="Abrir ou fechar o menu"
-      [attr.aria-expanded]="open()"
-      (click)="open.set(!open())">
-
-      <lucide-icon
-        [img]="open() ? X : Menu"
-        [size]="24"
-      />
+    <a class="logo" routerLink="/" fragment="inicio" (click)="open.set(false)">Gustavo<b>.</b>Jesus<b>.</b>Dev</a>
+    <button class="menu-btn" type="button" aria-controls="menu" aria-label="Abrir ou fechar o menu"
+            [attr.aria-expanded]="open()" (click)="open.set(!open())">
+      <lucide-icon [img]="open() ? X : Menu" [size]="24" />
     </button>
-
     <ul id="menu" [class.open]="open()">
       @for (l of links; track l.id) {
         <li>
-          <a
-            routerLink="/"
-            [fragment]="l.id"
-            [class.active]="active() === l.id"
-            (click)="open.set(false)">
-            {{ l.label }}
-          </a>
+          <a routerLink="/" [fragment]="l.id" [class.active]="active() === l.id" (click)="open.set(false)">{{ l.label }}</a>
         </li>
       }
     </ul>
-
   </div>
 </nav>
