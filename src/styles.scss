@@ -1,10 +1,7 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap');
-
 :root {
   color-scheme: dark;
 
-  /* Cores */
   --bg: #050706;
   --green-deep: #0b2a1e;
   --green: #6db33f;
@@ -17,13 +14,10 @@
   --muted: #9fb0a5;
   --panel: #0a120e;
 
-  /* Tipografia */
   --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
-
-/* Reset e configurações gerais */
 
 * {
   box-sizing: border-box;
@@ -46,31 +40,23 @@ a {
   text-decoration: none;
 }
 
-img {
-  max-width: 100%;
-}
-
 :focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 3px;
 }
 
-/* Container */
-
 .wrap {
-  max-width: none;
-  margin: 0;
-  padding: 0 clamp(24px, 6vw, 110px);
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: 0 clamp(20px, 6vw, 110px);
 }
-
-/* Títulos */
 
 h1,
 h2,
 h3 {
   font-family: var(--head);
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -.02em;
 }
 
 h2 {
@@ -78,8 +64,7 @@ h2 {
   margin-bottom: 1.2rem;
 }
 
-/* Botões */
-
+/* buttons */
 .btn {
   display: inline-block;
   padding: 13px 26px;
@@ -108,10 +93,9 @@ h2 {
   border-color: var(--orange-deep);
 }
 
-/* Seções */
-
+/* sections */
 section {
-  padding: 100px 0;
+  padding: clamp(64px, 10vw, 110px) 0;
   border-top: 1px solid var(--green-line);
 }
 
@@ -119,8 +103,13 @@ section {
   background: linear-gradient(180deg, var(--green-deep), #07140e);
 }
 
+#qualificacoes {
+  background: linear-gradient(180deg, #07140e, var(--bg));
+}
+
 #projetos {
   background: var(--bg);
+  overflow-x: clip;
 }
 
 #contato {
@@ -128,13 +117,13 @@ section {
   text-align: center;
 }
 
-/* Destaques */
-
 .o {
   color: var(--hl, #ff9d42);
 }
 
-/* Acessibilidade e movimento */
+img {
+  max-width: 100%;
+}
 
 @media (prefers-reduced-motion: reduce) {
   * {

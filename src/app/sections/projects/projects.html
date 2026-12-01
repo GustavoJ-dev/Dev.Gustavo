@@ -1,1 +1,84 @@
-<p>projects works!</p>
+<section id="projetos">
+  <div class="wrap">
+    <h2>Projetos</h2>
+
+    <div
+      class="carousel"
+      (pointerdown)="down($event)"
+      (pointerup)="up($event)"
+    >
+      <button
+        class="arrow prev"
+        type="button"
+        aria-label="Projeto anterior"
+        (click)="go(-1)"
+      >
+        <lucide-icon [img]="ChevronLeft" [size]="22" />
+      </button>
+
+      <button
+        class="arrow next"
+        type="button"
+        aria-label="Próximo projeto"
+        (click)="go(1)"
+      >
+        <lucide-icon [img]="ChevronRight" [size]="22" />
+      </button>
+
+      @for (p of projects; track p.title; let i = $index) {
+        <div
+          [class]="'card ' + pos(i)"
+          [style.--img]="'url(' + p.image + ')'"
+          (click)="select(i)"
+        >
+          <div class="cap">
+            <h3>{{ p.title }}</h3>
+            <small>{{ p.stack }}</small>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="detail" [class.open]="expanded()" aria-live="polite">
+      <h3>{{ project().title }}</h3>
+      <p>{{ project().intro }}</p>
+
+      <div class="more">
+        @for (m of project().more; track $index) {
+          <p>{{ m }}</p>
+        }
+
+        <div class="links">
+          <a
+            class="btn"
+            [href]="project().code"
+            target="_blank"
+            rel="noopener"
+          >
+            Código
+          </a>
+
+          @if (project().demo) {
+            <a
+              class="btn"
+              [href]="project().demo"
+              target="_blank"
+              rel="noopener"
+            >
+              Demo
+            </a>
+          }
+        </div>
+      </div>
+
+      <button
+        class="toggle"
+        type="button"
+        [attr.aria-expanded]="expanded()"
+        (click)="expanded.set(!expanded())"
+      >
+        {{ expanded() ? 'menos' : 'mais' }}
+      </button>
+    </div>
+  </div>
+</section>
