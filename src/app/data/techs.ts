@@ -14,7 +14,7 @@ export const TECHS: Tech[] = [
     desc: "Minha linguagem principal, base de tudo que construo.",
     hot: false,
     image: "img/tech/java.webp",
-    color: "#67e8f9",
+    color: "#ffa534",
     paragraphs: [
       "Minha experiência com Java vai além dos fundamentos da linguagem. Tenho conhecimentos em <span class='o'>Programação Orientada a Objetos</span> e no ecossistema Java, utilizando recursos como <span class='o'>Collections Framework, Streams API e Interfaces Funcionais</span> para trabalhar com manipulação, organização e processamento de dados. Também exploro diferentes recursos e bibliotecas da plataforma para desenvolver aplicações com objetivos distintos.",
       "Aplico esses conhecimentos em <span class='o'>projetos práticos</span>, nos quais trabalho com desenvolvimento de aplicações, integração com bancos de dados, manipulação de arquivos e construção de funcionalidades. Projetos como PowerManager, JavaStudiesHub e ScientificCalculator fazem parte dessa experiência, permitindo colocar em prática o que estudo e ampliar meu domínio sobre o ecossistema Java."
@@ -58,7 +58,7 @@ export const TECHS: Tech[] = [
     desc: "Testes para evoluir o código com segurança.",
     hot: false,
     image: "img/tech/junit5-mockito.webp",
-    color: "#ffa534",
+    color: "#b1ff34",
     paragraphs: [
       "Utilizo <span class='o'>JUnit 5</span> para desenvolver testes automatizados e verificar se as funcionalidades das aplicações apresentam os resultados esperados. Também trabalho com <span class='o'>Mockito</span> para criar objetos simulados e isolar dependências, permitindo testar componentes individualmente sem depender diretamente de outros serviços ou recursos externos.",
       "No projeto <span class='o'>PowerManager</span>, aplico essas ferramentas principalmente nos testes unitários da camada de serviços, validando regras de negócio, comportamentos e possíveis cenários de erro. Também utilizo recursos como AssertJ, H2 e JaCoCo nos estudos de testes, buscando melhorar a confiabilidade e a cobertura das aplicações."
