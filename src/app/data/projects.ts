@@ -7,6 +7,7 @@ export interface Project {
   more: string[];
   code: string;
   demo: string;
+  showDemo?: boolean;
 }
 
 export const PROJECTS: Project[] = [
@@ -32,7 +33,8 @@ export const PROJECTS: Project[] = [
       'Desenvolvido com Java e Spring Boot, o projeto utiliza uma arquitetura em camadas e integração com banco de dados. Seu objetivo é estruturar as regras de negócio e centralizar o gerenciamento das informações em uma aplicação organizada e preparada para evoluir.',
     ],
     code: 'https://github.com/GustavoJ-dev/PowerManagerAPI',
-    demo: '#projetos',
+    demo: '',
+    showDemo: false
   },
   {
     title: 'CalculadoraCientífica',
@@ -46,4 +48,46 @@ export const PROJECTS: Project[] = [
     code: 'https://github.com/GustavoJ-dev/CalculadoraCientifica',
     demo: '',
   },
+  {
+    title: 'Pata Viva',
+    stack: 'Java · Spring Boot · Spring Cloud · Eureka · Kafka · MySQL',
+    image: 'img/projetos/pata-viva.webp',
+    intro:
+      'O Pata Viva é uma plataforma de gestão para petshops que integra banho e tosa, controle de estoque e frente de caixa em um único ecossistema de microsserviços.',
+    more: [
+      'O sistema organiza a rotina do petshop desde o cadastro de tutores e animais até o agendamento de serviços, acompanhamento dos atendimentos e controle de produtos. Também integra os serviços concluídos ao caixa, junto com a venda de produtos.',
+      'A arquitetura utiliza Java, Spring Boot e Spring Cloud, com descoberta de serviços pelo Eureka e comunicação orientada a eventos com Apache Kafka. Cada serviço possui sua própria responsabilidade e banco de dados.'
+    ],
+    code: '',
+    demo: '',
+    showDemo: true
+  },
+  {
+    title: 'ShiftFlow',
+    stack: 'Java · Spring Boot · Docker · Kubernates · RabbitMQ',
+    image: 'img/projetos/shiftflow.webp',
+    intro:
+      'O ShiftFlow é uma API para gerenciamento de turnos, pensada para organizar escalas de trabalho e a rotação entre diferentes períodos, sob a supervisão de um gerente.',
+    more: [
+      'A proposta é centralizar o gerenciamento das escalas, permitindo organizar os turnos dos colaboradores, acompanhar os períodos de trabalho e manter o controle das alterações realizadas.',
+      'O projeto é desenvolvido com foco no ecossistema Java e na construção de APIs REST, explorando organização em camadas, regras de negócio e integração entre serviços.'
+    ],
+    code: '',
+    demo: '',
+    showDemo: true
+  },
+  {
+    title: 'ShiftSync Core',
+    stack: 'Java · Spring Boot · Spring Cloud · Eureka · Gateway · Kafka · MySQL',
+    image: 'img/projetos/shiftsync-core.webp',
+    intro:
+      'O ShiftSync Core é uma plataforma corporativa para gestão de escalas e jornadas de trabalho, desenvolvida para organizar turnos, controlar conflitos de horários e administrar solicitações de troca entre colaboradores.',
+    more: [
+      'O sistema contempla o gerenciamento de colaboradores, setores e contratos, além da criação e validação de escalas. Entre suas regras estão a prevenção de sobreposição de horários, o intervalo mínimo de descanso entre jornadas, o controle da carga horária semanal e a revalidação das regras durante a aprovação de trocas.',
+      'Sua arquitetura é baseada em microsserviços com Java, Spring Boot e Spring Cloud. Utiliza Eureka para descoberta de serviços, Gateway como ponto central de entrada, Apache Kafka para comunicação assíncrona e MySQL para persistência isolada por serviço. O projeto também prevê testes automatizados, Docker, Kubernetes e pipelines de CI/CD.'
+    ],
+    code: '',
+    demo: '',
+    showDemo: true
+  }
 ];
